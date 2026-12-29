@@ -41,9 +41,53 @@ body{background:radial-gradient(circle at 10% 0,#1e3a5f,transparent 45%),radial-
 .sidebar{border-top:4px solid #5eead4}
 .avatar-box{background:linear-gradient(135deg,#5eead4,#a78bfa);padding:3px}
 .service-item:nth-child(1){border-top:3px solid #5eead4}.service-item:nth-child(2){border-top:3px solid #818cf8}
-.service-item:nth-child(3){border-top:3px solid #f9a8d4}.service-item:nth-child(4){border-top:3px solid #fcd34d}
+.service-item:nth-child(3){border-top:3px solid #f9a8d4}.service-item:nth-child(4){border-top:3px solid #38bdf8}
 .form-btn{border:1px solid #818cf8}
 .service-item::before,.content-card::before{background:#1b2450}.service-item{background:linear-gradient(135deg,#2e3a6b,#1b2450)}.navbar{background:rgba(29,39,80,.85)}
+</style><style>
+body{background:#0b1022;background-image:radial-gradient(circle at 12% 10%,rgba(94,234,212,.20),transparent 45%),radial-gradient(circle at 88% 85%,rgba(167,139,250,.22),transparent 45%);background-attachment:fixed}
+body::before{content:"";position:fixed;left:-50%;right:-50%;bottom:-10vh;height:52vh;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(129,140,248,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(129,140,248,.45) 1px,transparent 1px);background-size:60px 40px;transform:perspective(320px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);animation:jalan 2.5s linear infinite}
+@keyframes jalan{to{background-position:0 40px}}
+main{position:relative;z-index:1}
+#aura,#kanvas,#depan{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#aura,#kanvas{z-index:0}#depan{z-index:50}
+#aura i{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(40px);animation:aura 7s ease-in-out infinite alternate}
+#aura i:nth-child(1){left:-20vmax;top:-20vmax;background:radial-gradient(circle,rgba(94,234,212,.45),transparent 65%)}
+#aura i:nth-child(2){right:-20vmax;top:-10vmax;background:radial-gradient(circle,rgba(129,140,248,.5),transparent 65%);animation-delay:-2s}
+#aura i:nth-child(3){left:30vw;bottom:-32vmax;background:radial-gradient(circle,rgba(167,139,250,.5),transparent 65%);animation-delay:-4s}
+@keyframes aura{from{transform:translate(-3vw,-2vh) scale(.85)}to{transform:translate(4vw,3vh) scale(1.15)}}
+.sidebar,article{background:linear-gradient(160deg,rgba(29,39,80,.80),rgba(17,24,49,.86));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(129,140,248,.35);box-shadow:0 0 34px rgba(94,234,212,.16),0 24px 50px rgba(0,0,0,.45)}
+.service-item{position:relative;overflow:hidden}
+.service-item::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(190,240,255,.16),transparent);transform:skewX(-20deg);animation:kilau 5s ease-in-out infinite}
+@keyframes kilau{0%,60%{left:-80%}100%{left:140%}}
+.avatar-box{position:relative;padding:4px;background:transparent}
+.avatar-box::before{content:"";position:absolute;inset:-4px;border-radius:inherit;padding:4px;background:conic-gradient(from var(--putar,0deg),#5eead4,#818cf8,#a78bfa,#38bdf8,#5eead4);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:putar 4s linear infinite}
+@property --putar{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes putar{to{--putar:360deg}}
+#depan i{position:absolute;top:-30px;font-style:normal;opacity:.65;text-shadow:0 0 8px currentColor;animation:jatuh linear infinite}
+@keyframes jatuh{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(35px,55vh) rotate(180deg)}100%{transform:translate(-10px,110vh) rotate(360deg)}}
+.klik{position:fixed;pointer-events:none;z-index:70;color:#5eead4;text-shadow:0 0 8px #818cf8;animation:pecah .7s ease-out forwards}
+@keyframes pecah{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+#pipo{position:fixed;right:20px;bottom:12px;width:140px;z-index:55;animation:muncul 1.2s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes muncul{from{transform:translateY(220px)}}
+#pipo svg{width:100%;overflow:visible;cursor:pointer;animation:napas 2.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes napas{50%{transform:scale(1.04,.96)}}
+#pipo .mata{transform-box:fill-box;transform-origin:center;animation:kedip 4s infinite}
+@keyframes kedip{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#pipo.tidur .mata{animation:none;transform:scaleY(.12)}
+#panel{position:fixed;right:18px;bottom:180px;width:250px;z-index:65;padding:12px;border-radius:18px;background:#fffdf2;border:3px solid #ffb454;box-shadow:0 12px 30px rgba(0,0,0,.3);color:#1f3b52;font-size:13px}
+#panel[hidden]{display:none}
+#ucap{margin-bottom:8px;font-weight:600}
+#panel .tombol{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#panel button{padding:5px 10px;border-radius:999px;background:#ffe8a3;color:#1f3b52;font-size:12px}
+#panel button:hover{background:#ffd54a}
+#perintah{width:100%;padding:7px 10px;border-radius:10px;border:2px solid #cfe8d8;background:#fff;color:#1f3b52;font:inherit}
+#pipo svg{filter:drop-shadow(0 0 16px rgba(94,234,212,.75))}
+#panel{background:#151d3b;border:2px solid #818cf8;color:#e2e8f0}
+#panel button{background:rgba(94,234,212,.14);color:#c7f9ee}#panel button:hover{background:rgba(129,140,248,.4)}
+#perintah{background:#0b1022;border-color:#2e3a6b;color:#fff}
+@media (max-width:579px){#pipo{width:84px;right:6px;bottom:64px}#panel{right:8px;bottom:165px;width:220px}.avatar-box img{width:80px;height:90px;object-fit:cover;object-position:top}.sidebar:not(.active){max-height:150px}}
+@media (prefers-reduced-motion:reduce){#depan,.klik{display:none}body::before,#aura i,.avatar-box::before,.service-item::after{animation:none}}
 </style></head>
 <body><main>
 <aside class="sidebar" data-sidebar><div class="sidebar-info">
@@ -67,4 +111,60 @@ tombol.forEach(function(b){b.onclick=function(){
 </script>
 <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
 <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<div id="aura" aria-hidden="true"><i></i><i></i><i></i></div><canvas id="kanvas" aria-hidden="true"></canvas><div id="depan" aria-hidden="true"></div>
+<script>
+(function(){
+var R=Math.random,d=document.getElementById('depan'),bentuk=['\u2726','\u25C6','\u2B21','\u25CF','\u2727'],warna=['#5eead4','#38bdf8','#818cf8','#a78bfa','#e2e8f0'];
+for(var i=0;i<(innerWidth<580?12:28);i++){var e=document.createElement('i');e.textContent=bentuk[i%5];e.style.color=warna[i%5];e.style.left=R()*100+'%';e.style.fontSize=9+R()*14+'px';var w=10+R()*12;e.style.animationDuration=w+'s';e.style.animationDelay=-R()*w+'s';d.appendChild(e)}
+var c=document.getElementById('kanvas'),x=c.getContext('2d'),t=[],m={x:-999,y:-999},meteor=[],diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function ukur(){c.width=innerWidth;c.height=innerHeight;t=[];for(var i=0;i<Math.min(100,innerWidth*innerHeight/13000);i++)t.push({x:R()*c.width,y:R()*c.height,a:(R()-.5)*.45,b:(R()-.5)*.45,f:R()*7})}
+function garis(p,q,batas,kuat){var j=Math.hypot(p.x-q.x,p.y-q.y);if(j<batas){x.strokeStyle='rgba(129,170,248,'+(1-j/batas)*kuat+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+function gambar(){x.clearRect(0,0,c.width,c.height);x.lineWidth=1;
+t.forEach(function(p,i){p.x+=p.a;p.y+=p.b;p.f+=.03;if(p.x<0||p.x>c.width)p.a*=-1;if(p.y<0||p.y>c.height)p.b*=-1;
+x.fillStyle='rgba(190,240,255,'+(.5+Math.sin(p.f)*.4)+')';x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill();for(var j=i+1;j<t.length;j++)garis(p,t[j],115,.3);garis(p,m,180,.75)});
+if(R()<.012)meteor.push({x:R()*c.width,y:R()*c.height*.4,u:1});
+meteor=meteor.filter(function(k){var g=x.createLinearGradient(k.x,k.y,k.x+90,k.y-45);g.addColorStop(0,'rgba(190,240,255,'+k.u+')');g.addColorStop(1,'rgba(129,140,248,0)');x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(k.x,k.y);x.lineTo(k.x+90,k.y-45);x.stroke();k.x-=9;k.y+=4.5;k.u-=.018;return k.u>0});
+if(!diam)requestAnimationFrame(gambar)}
+addEventListener('resize',function(){ukur();if(diam)gambar()});addEventListener('mousemove',function(e){m.x=e.clientX;m.y=e.clientY});ukur();gambar();
+document.addEventListener('click',function(e){if(!e.clientX&&!e.clientY)return;for(var k=0;k<10;k++){var s=document.createElement('span');s.className='klik';s.textContent=bentuk[k%2];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';var a=k*Math.PI/5;s.style.setProperty('--x',Math.cos(a)*55+'px');s.style.setProperty('--y',Math.sin(a)*55+'px');document.body.appendChild(s);setTimeout(function(n){n.remove()},700,s)}});
+})();
+</script>
+<div id="pipo" title="Klik saya"><svg viewBox="0 0 160 160">
+<path d="M80 40q-4-26 4-34" stroke="#2f855a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M84 8q30-10 40 12q-28 14-40-12z" fill="#68d391"/><path d="M82 18q-24-14-36 2q18 16 36-2z" fill="#48bb78"/>
+<ellipse cx="54" cy="146" rx="17" ry="9" fill="#2c9c95"/><ellipse cx="106" cy="146" rx="17" ry="9" fill="#2c9c95"/>
+<path d="M80 36c38 0 60 32 60 66s-26 44-60 44s-60-10-60-44s22-66 60-66z" fill="#63d2c6" stroke="#2c9c95" stroke-width="3"/>
+<ellipse cx="80" cy="118" rx="32" ry="22" fill="#e9fffb"/>
+<g class="mata"><ellipse cx="58" cy="82" rx="8" ry="11" fill="#163a4a"/><circle cx="61" cy="78" r="3" fill="#fff"/></g>
+<g class="mata"><ellipse cx="102" cy="82" rx="8" ry="11" fill="#163a4a"/><circle cx="105" cy="78" r="3" fill="#fff"/></g>
+<path d="M70 98q10 10 20 0" stroke="#163a4a" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg></div>
+<div id="panel" hidden><div id="ucap" aria-live="polite">Hai, aku Pipo! Mau apa?</div>
+<div class="tombol"><button>halo</button><button>lompat</button><button>lari</button><button>putar</button><button>tidur</button><button>tentang</button><button>resume</button><button>kontak</button><button>unduh cv</button><button>tutup</button></div>
+<input id="perintah" placeholder="Ketik perintah, lalu Enter" aria-label="Perintah untuk Pipo" autocomplete="off"></div>
+<script>
+(function(){
+var p=document.getElementById('pipo'),panel=document.getElementById('panel'),ucap=document.getElementById('ucap'),isi=document.getElementById('perintah');
+function halaman(n){document.querySelector('[data-nav-link="'+n+'"]').click()}
+function gerak(k,ms){p.animate(k,{duration:ms,easing:'ease-in-out'})}
+function t(x,y,r){return{transform:'translate('+x+','+y+') rotate('+(r||0)+'deg)'}}
+var daftar=[
+[/halo|hai/,'Pipo! Senang bertemu.',function(){gerak([t(0,0),t(0,0,-18),t(0,0,18),t(0,0,-18),t(0,0)],1000)}],
+[/lompat|loncat/,'Hup!',function(){gerak([t(0,0),t(0,'-160px'),t(0,0),t(0,'-70px'),t(0,0)],1300)}],
+[/lari|keliling/,'Wiiii!',function(){gerak([t(0,0),t('-35vw','-30px'),t('-75vw',0),t('-35vw','-30px'),t(0,0)],3200)}],
+[/putar|salto/,'Berputar!',function(){gerak([t(0,0,0),t(0,'-90px',180),t(0,0,360)],1100)}],
+[/tidur/,'Zzz... ketik bangun.',function(){p.classList.add('tidur')}],
+[/bangun/,'Sudah bangun!',function(){}],
+[/tentang|about/,'Membuka About.',function(){halaman('about')}],
+[/resume|pengalaman|pendidikan/,'Membuka Resume.',function(){halaman('resume')}],
+[/kontak|contact|hubungi/,'Membuka Contact.',function(){halaman('contact')}],
+[/cv|unduh/,'Mengunduh CV.',function(){document.querySelector('a[href*="CV-"]').click()}],
+[/tutup|diam/,'',function(){panel.hidden=true}]];
+function jalankan(x){x=x.toLowerCase();for(var i=0;i<daftar.length;i++)if(daftar[i][0].test(x)){if(!/tidur/.test(x))p.classList.remove('tidur');ucap.textContent=daftar[i][1];daftar[i][2]();return}
+ucap.textContent='Belum paham. Coba: halo, lompat, lari, putar, tidur.'}
+p.querySelector('svg').addEventListener('click',function(){panel.hidden=!panel.hidden;if(!panel.hidden&&innerWidth>579)isi.focus()});
+panel.querySelectorAll('button').forEach(function(b){b.onclick=function(){jalankan(b.textContent)}});
+isi.addEventListener('keydown',function(e){if(e.key==='Enter'&&isi.value.trim()){jalankan(isi.value);isi.value=''}});
+})();
+</script>
 </body></html>
